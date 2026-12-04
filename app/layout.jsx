@@ -1,0 +1,1 @@
+import './globals.css';export const metadata={title:'JLy Dessert — Manisnya Bikin Happy',description:'Discover sweet moments with JLy Dessert, Pontianak.'};export default function Layout({children}){return <html lang="id"><body>{children}</body></html>}
