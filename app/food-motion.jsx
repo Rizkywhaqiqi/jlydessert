@@ -18,47 +18,80 @@ const ease=n=>{const t=clamp(n);return t*t*(3-2*t);};
 export function bandProgress(top,height,viewport){
  return clamp((viewport-top)/(viewport+height));
 }
+// Rotate around the wrist, with a separate depth plane for each garnish.
 function paint(el,progress){
- // Keep the bowl and utensil on one coordinate system throughout the scroll.
- const lift=(1-ease(progress/.38))*14;
- const drift=(progress-.5)*2;
- el.style.setProperty("--lift",lift.toFixed(2)+"px");
+ const arrival=1-ease(progress/.43);
+ const drift=progress*2-1;
+ el.style.setProperty("--arrival",arrival.toFixed(3));
  el.style.setProperty("--drift",drift.toFixed(3));
 }
+
 export default function FoodMotion(){
  const root=useRef(null);
  useEffect(()=>{
-  const container=root.current;if(!container)return;
-  const bands=Array.from(container.querySelectorAll(".food-band-art"));
+  const hero=document.querySelector(".hero-bowl-wrap");
+  const art=[hero,...root.current.querySelectorAll(".food-band-art")].filter(Boolean);
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let visible=new Set(),frame=0,io=null,enabled=false;
+  const visible=new Set();
+  let frame=0, observer;
   function draw(){
-   frame=0;if(!enabled)return;
+   frame=0;
+   if(media.matches)return;
    const vh=window.innerHeight;
-   visible.forEach(el=>{const rect=el.getBoundingClientRect();paint(el,bandProgress(rect.top,rect.height,vh));});
+   const positions=Array.from(visible,el=>[el,el.getBoundingClientRect()]);
+   for(const [el,r] of positions)paint(el,bandProgress(r.top,r.height,vh));
   }
-  function schedule(){if(enabled&&!frame&&visible.size)frame=requestAnimationFrame(draw);}
+  function schedule(){if(!frame&&visible.size&&!media.matches)frame=requestAnimationFrame(draw);}
+  function reset(el){
+   el.style.removeProperty("--px");
+   el.style.removeProperty("--py");
+  }
+  function point(event){
+   const el=event.currentTarget;
+   if(media.matches||event.type==="pointerdown"&&event.pointerType==="mouse")return;
+   const r=el.getBoundingClientRect();
+   const direction=el.closest('[data-side="left"]')?-1:1;
+   el.style.setProperty("--px",direction*(2*clamp((event.clientX-r.left)/r.width)-1));
+   el.style.setProperty("--py",2*clamp((event.clientY-r.top)/r.height)-1);
+  }
+  function release(event){
+   if(event.type!=="pointerup"||event.pointerType!=="mouse")reset(event.currentTarget);
+  }
   function sync(){
-   enabled=!media.matches;
-   io?.disconnect();visible.clear();
-   if(!enabled){container.dataset.motion="off";bands.forEach(el=>el.removeAttribute("style"));return;}
-   container.dataset.motion="on";
+   observer?.disconnect();
+   visible.clear();
+   for(const el of art){
+    el.classList.remove("in-view");
+    el.removeAttribute("style");
+   }
+   if(media.matches)return;
    if("IntersectionObserver" in window){
-    io=new IntersectionObserver(entries=>{
-     for(const entry of entries){
-      if(entry.isIntersecting){visible.add(entry.target);const r=entry.target.getBoundingClientRect();paint(entry.target,bandProgress(r.top,r.height,window.innerHeight));}
-      else{visible.delete(entry.target);entry.target.removeAttribute("style");}
+    observer=new IntersectionObserver(entries=>{
+     for(const {target,isIntersecting} of entries){
+      target.classList.toggle("in-view",isIntersecting);
+      if(isIntersecting)visible.add(target);
+      else{visible.delete(target);reset(target);}
      }
      schedule();
-    },{rootMargin:"100px 0px"});
-    bands.forEach(el=>io.observe(el));
-   }else{visible=new Set(bands);schedule();}
+    });
+    art.forEach(el=>observer.observe(el));
+   }else{art.forEach(el=>visible.add(el));schedule();}
   }
-  sync();media.addEventListener("change",sync);
-  window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);
-  return()=>{cancelAnimationFrame(frame);io?.disconnect();media.removeEventListener("change",sync);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);};
+  const events={pointermove:point,pointerdown:point,pointerleave:release,pointercancel:release,pointerup:release};
+  for(const el of art)for(const [type,fn] of Object.entries(events))el.addEventListener(type,fn,{passive:true});
+  sync();
+  media.addEventListener("change",sync);
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule);
+  return()=>{
+   cancelAnimationFrame(frame);observer?.disconnect();
+   for(const el of art)for(const [type,fn] of Object.entries(events))el.removeEventListener(type,fn);
+   media.removeEventListener("change",sync);
+   window.removeEventListener("scroll",schedule);
+   window.removeEventListener("resize",schedule);
+  };
  },[]);
- return <div className="food-flow" ref={root} id="rasa" data-motion="off">
+ return <div className="food-flow" ref={root} id="rasa">
   {scenes.map(s=><section key={s.bowl} id={"rasa-"+s.bowl} className="food-band" data-food-band data-side={s.side} data-tone={s.tone} aria-labelledby={"heading-"+s.bowl}>
    <div className="shell food-band-inner">
     <div className="food-band-copy">
