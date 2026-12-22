@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { image, mapsUrl, menu } from "./data";
 
-const nav = [{label:"Beranda",href:"/"},{label:"Menu",href:"/menu"},{label:"Tentang JLy",href:"/about"},{label:"Outlet",href:"/outlets"}];
+const nav = [{label:"Beranda",href:"/"},{label:"Menu",href:"/menu"},{label:"Tentang JLy",href:"/about"},{label:"What’s On",href:"/whats-on"},{label:"Outlet",href:"/outlets"},{label:"Kontak",href:"/contact"}];
 
 export function Logo({light=false}) {
   return <Link className={"brand"+(light?" brand-light":"")} href="/" aria-label="JLy Dessert beranda"><Image src={image("logo.png")} alt="JLy Dessert" width={86} height={67} priority /></Link>;
@@ -36,11 +36,13 @@ export function Motion() {
 }
 
 export function ProductCard({item}) {
-  return <article className="product-card" data-reveal><div className={"product-photo "+(item.category==="Dessert"?"":"product-photo-small")}><Image src={image(item.image)} alt={item.name} fill sizes="(max-width:630px) 85vw, (max-width:1000px) 44vw, 28vw" style={{objectPosition:item.position}}/></div><div className="product-copy"><span className="eyebrow">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p></div></article>;
+  return <article className="product-card" data-reveal><div className={"product-photo "+(item.image.startsWith("motion/")?"product-photo-cutout":item.category==="Dessert"?"":"product-photo-small")}><Image src={image(item.image)} alt={item.name} fill sizes="(max-width:630px) 85vw, (max-width:1000px) 44vw, 28vw" style={{objectPosition:item.position}}/></div><div className="product-copy"><span className="eyebrow">{item.category}</span><h3>{item.name}</h3><p>{item.description}</p></div></article>;
 }
 export function MenuExplorer() {
   const [category,setCategory]=useState("Semua");
   const [query,setQuery]=useState("");
+  useEffect(()=>{const c=new URLSearchParams(window.location.search).get("category");if(["Dessert","Savory","Salad"].includes(c))setCategory(c);},[]);
   const items=menu.filter(item=>(category==="Semua"||item.category===category)&&((item.name+" "+item.description).toLowerCase().includes(query.toLowerCase().trim())));
   return <div className="menu-explorer"><div className="menu-controls"><div className="filters" aria-label="Kategori menu">{["Semua","Dessert","Savory","Salad"].map(name=><button type="button" key={name} aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}</div><label className="search"><span className="sr-only">Cari menu</span><input type="search" value={query} placeholder="Cari menu..." onChange={event=>setQuery(event.target.value)}/></label></div><div className="products-grid">{items.map(item=><ProductCard item={item} key={item.id}/>)}</div>{items.length===0&&<p role="status" className="empty">Belum ada menu yang sesuai. Coba kata kunci lain.</p>}<p className="menu-note">Pilihan menu merupakan pratinjau berdasarkan materi JLy. Ketersediaan dan harga dapat dikonfirmasi di outlet.</p></div>;
 }
+
