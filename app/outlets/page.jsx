@@ -1,0 +1,4 @@
+import Image from "next/image";
+import {image,mapsUrl} from "../data";
+export const metadata={title:"Outlet"};
+export default function OutletsPage(){return <section className="shell section story-grid inner-story"><div className="story-copy hero-entrance"><p className="eyebrow">FIND YOUR SWEET ESCAPE</p><h1>Manisnya dekat <em>denganmu.</em></h1><p>JLy Dessert hadir di Pontianak. Cari cabang yang paling mudah kamu kunjungi melalui Google Maps.</p><a className="btn btn-dark" href={mapsUrl} target="_blank" rel="noopener noreferrer">Cari Outlet di Google Maps</a><p className="menu-note">Cek alamat dan jam operasional masing-masing outlet melalui listing Google Maps.</p></div><div className="story-photo"><Image src={image("matcha-moment.webp")} alt="Menikmati waktu santai dengan dessert JLy" fill priority sizes="(max-width:760px) 90vw, 50vw"/></div></section>;}
