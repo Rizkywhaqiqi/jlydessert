@@ -249,3 +249,21 @@ h1 em,h2 em{font-weight:400;color:var(--brown)}
  @keyframes float-side{50%{translate:0 -12%;rotate:7deg}}
  @keyframes shade{50%{opacity:.64;scale:.91 1}}
 }
+
+.nav-order{justify-self:end;min-height:42px;padding:10px 23px}
+.card-order{padding:10px 0 4px;background:none;border:0;border-bottom:1px solid var(--brown);color:var(--ink)}
+.card-order:hover,.order-help:hover{color:var(--brown)}
+body:has(.order-dialog[open]){overflow:hidden}
+.order-dialog{border:0;padding:0;border-radius:24px;width:min(440px,92vw);max-height:90dvh;color:var(--ink);background:var(--paper);box-shadow:0 20px 70px #372e2733}
+.order-dialog::backdrop{background:#281f197a}
+.order-content{padding:clamp(23px,5vw,34px)}
+.order-content .eyebrow{padding-right:40px}
+.order-content h2{font-size:clamp(2rem,5vw,2.6rem);margin-bottom:14px}
+.order-content #order-info{font-size:.93rem;color:#65594f;margin-bottom:22px}
+.order-close{position:absolute;right:12px;top:12px;border:0;background:transparent;color:inherit;width:44px;height:44px;font-size:26px}
+.order-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order-links a,.order-help{display:block;text-align:center;background:var(--beige);font-weight:700;font-size:.9rem;border-radius:12px;padding:16px 4px}
+.order-links a:hover,.order-links a:focus-visible{background:#51463c;color:white}
+.order-help{margin-top:10px;background:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.nav-order{margin-left:auto;padding:10px 18px}}
+@media(prefers-reduced-motion:no-preference){.order-dialog[open]{animation:appear .26s var(--ease)}}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { image, menu, mapsUrl } from "./data";
 import { ProductCard } from "./components";
+import {OrderButton} from "./order";
 import FoodMotion from "./food-motion";
 import {Moments} from "./home-extras";
 
@@ -9,7 +10,7 @@ export default function Home() {
  return <>
   <section className="home-hero" aria-labelledby="hero-heading">
    <div className="shell hero hero-food">
-    <div className="hero-copy"><p className="eyebrow hero-entrance">JLY DESSERT · PONTIANAK</p><h1 id="hero-heading"><span>Manisnya</span><span><em>bikin happy.</em></span></h1><p className="hero-lead">Dessert yang lembut, rasa yang menyegarkan, dan waktu untuk orang tersayang.</p><div className="actions"><Link className="btn btn-dark" href="/menu">Jelajahi Menu</Link><Link className="btn btn-outline" href="/outlets">Temukan Outlet</Link></div><div className="hero-signature"><span></span> Made for sweet moments worth sharing.</div></div>
+    <div className="hero-copy"><p className="eyebrow hero-entrance">JLY DESSERT · PONTIANAK</p><h1 id="hero-heading"><span>Manisnya</span><span><em>bikin happy.</em></span></h1><p className="hero-lead">Dessert yang lembut, rasa yang menyegarkan, dan waktu untuk orang tersayang.</p><div className="actions"><OrderButton/><Link className="btn btn-outline" href="/menu">Jelajahi Menu</Link></div><div className="hero-signature"><span></span> Made for sweet moments worth sharing.</div></div>
     <div className="hero-bowl-wrap"><Image className="hero-bowl" src="/jly/motion/bowls/mango.webp" alt="Visual konsep dessert mangga JLy dalam mangkuk yang dibawa tangan" width={512} height={512} priority sizes="(max-width:760px) 100vw, 54vw"/><Image className="hero-fruit fruit-one" src="/jly/motion/ingredients/mango-cube.webp" width={362} height={362} alt="" priority/><Image className="hero-fruit fruit-two" src="/jly/motion/ingredients/mango-slice.webp" width={362} height={362} alt="" priority/></div>
    </div>
   </section>

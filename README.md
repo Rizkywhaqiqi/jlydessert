@@ -9,7 +9,7 @@ npm run build
 
 ## Content
 Official brand palette: #F3EEEA, #EBE3D5, #B0A695, #776B5D.
-Product and lifestyle photos come from the supplied brand guideline; the Salad Bowl and Spicy Tuna Mentai photos are crops from the supplied Instagram reference. Product names not supplied as official SKUs are descriptive previews. No fictional prices, reviews, addresses or ordering links are included. Actual menu catalogue, outlet directory and official ordering links are still to be provided.
+Product and lifestyle photos come from the supplied brand guideline; the Salad Bowl and Spicy Tuna Mentai photos are crops from the supplied Instagram reference. Product names not supplied as official SKUs are descriptive previews. No fictional prices, reviews, addresses or ordering links are included. Ordering links, WhatsApp, the Daranante menu file and the outlet map search are configured in app/data.js. Product buttons open a service chooser. Only WhatsApp receives a prefilled product question. Confirm current pricing and branch availability with the chosen service.
 
 
 ## Motion experience
