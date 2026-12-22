@@ -313,13 +313,10 @@ body:has(.order-dialog[open]){overflow:hidden}
 .promo-page-heading{max-width:840px;margin:0 0 38px}
 .promo-page-heading h1{font-size:clamp(3.35rem,7.2vw,7rem);margin-bottom:18px}
 .promo-page-heading>p:last-child{color:#65594f;font-size:1.05rem;margin-bottom:0}
-.promo-filter-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-block:1px solid #776b5d30;padding:18px 0;margin-bottom:32px}
-.promo-filter-note{font-size:.84rem;color:var(--brown)}
 .promo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.2vw,48px);align-items:start}
 .promo-card{min-width:0}
 .promo-cover{position:relative;width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--beige);isolation:isolate}
 .promo-cover-placeholder{background:var(--beige);display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(25px,4vw,58px);color:var(--ink)}
-.promo-cover-bundle{background:#dcd9c9}
 .promo-cover-copy{position:relative;z-index:2}
 .promo-cover-copy h2{font-size:clamp(2.55rem,5.1vw,5.4rem);line-height:1;margin-bottom:0;max-width:9ch}
 .promo-cover-placeholder>img{position:absolute;right:-12%;bottom:8%;width:100%;height:auto;max-width:none;filter:drop-shadow(0 14px 14px #49332418);transition:transform .6s var(--ease)}
@@ -348,7 +345,8 @@ body:has(.poster-dialog[open]){overflow:hidden}
  .promo-gallery{grid-template-columns:1fr;gap:30px}
  .promo-cover-copy h2{font-size:clamp(3rem,10vw,5rem)}
  .promo-card-caption{gap:12px}
- .promo-filter-row{margin-bottom:24px}
  .poster-dialog-inner{grid-template-columns:1fr}
  .poster-full{height:min(65dvh,700px)}
 }
+.promo-gallery-single{grid-template-columns:minmax(0,560px);justify-content:center}
+.promo-page:has(.promo-gallery-single) .promo-page-heading{text-align:center;margin-inline:auto}
