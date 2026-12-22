@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {OrderButton} from "./order";
 import { image, mapsUrl, menu, whatsappUrl, menuUrl, channels, instagramUrl, bestSellerIds } from "./data";
 
-const nav = [{label:"Beranda",href:"/"},{label:"Menu",href:"/menu"},{label:"Tentang JLy",href:"/about"},{label:"What’s On",href:"/whats-on"},{label:"Outlet",href:"/outlets"},{label:"Kontak",href:"/contact"}];
+const nav = [{label:"Beranda",href:"/"},{label:"Menu",href:"/menu"},{label:"Tentang JLy",href:"/about"},{label:"Promo",href:"/whats-on"},{label:"Outlet",href:"/outlets"},{label:"Kontak",href:"/contact"}];
 
 export function Logo({light=false}) {
   return <Link className={"brand"+(light?" brand-light":"")} href="/" aria-label="JLy Dessert beranda"><Image src={image("logo.png")} alt="JLy Dessert" width={86} height={67} priority /></Link>;
