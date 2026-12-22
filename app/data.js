@@ -19,3 +19,12 @@ export const channels = [
   ["GrabFood","https://r.grab.com/g/6-20260121_094749_3f720a39e945441191c6d1aae7f46922_MEXMPS-6-C2BBGRAHC3K1HE"],
   ["ShopeeFood","https://shopee.co.id/universal-link/now-food/shop/20149905?deep_and_deferred=1&shareChannel=copy_info"],
 ];
+
+// Kanal resmi dan ringkasan ulasan publik; tidak menyatakan promo aktif atau peringkat penjualan.
+export const instagramUrl = "https://www.instagram.com/jlydessert/";
+export const bestSellerIds = []; // Isi setelah data penjualan disetujui JLy.
+export const reviewStories = [
+ {name:"Angelina L.",outlet:"JLy Diponegoro",text:"Ia kembali membeli dessert JLy karena rasanya membuat hati senang.",source:"https://restaurantguru.com/Jly-dessert-Pontianak-8"},
+ {name:"Devi R.",outlet:"JLy Putri Dara Nante",text:"Ia menyukai suasana santai dan salad bowl JLy, serta menyempatkan mampir saat kembali ke Pontianak.",source:"https://restaurantguru.com/Jly-dessert-Pontianak-2"}
+];
+export const askJly = (message) => whatsappUrl.replace("&text&","&text="+encodeURIComponent(message)+"&");
