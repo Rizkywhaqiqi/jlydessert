@@ -4,6 +4,7 @@ import { image, menu } from "./data";
 import { ProductCard } from "./components";
 import {OrderButton} from "./order";
 import FoodMotion from "./food-motion";
+import CupViewer from "./cup-viewer";
 import {Moments, WhatsNew, Offers, Occasions, Reviews, FAQ} from "./home-extras";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
   <div className="shell quick-menu"><Link href="/menu/?category=Dessert"><b>Dessert</b><span>Manis dan lembut</span></Link><Link href="/menu/?category=Salad"><b>Salad</b><span>Segarnya buah</span></Link><Link href="/menu/?category=Savory"><b>Savory</b><span>Pilihan gurih</span></Link><Link href="/outlets"><b>Outlet JLy</b><span>Temukan yang terdekat</span></Link></div>
   <FoodMotion/>
   <section className="section shell" id="menu" aria-label="Pilihan favorit JLy"><div className="section-heading" data-reveal><div><p className="eyebrow">PILIHAN JLY</p><h2>Temukan <em>rasa favoritmu.</em></h2></div><Link className="text-link" href="/menu/?category=Best%20Sellers">Lihat pilihan favorit</Link></div><div className="products-grid">{menu.map(item=><ProductCard key={item.id} item={item}/>)}</div></section>
+  <CupViewer/>
   <WhatsNew/>
   <section className="section shell story-grid" id="jly-story"><div className="story-photo" data-reveal><Image src={image("chocolate-moment.webp")} fill sizes="(max-width:760px) 90vw, 50vw" alt="Menikmati dessert JLy pada waktu santai"/></div><div className="story-copy" data-reveal><p className="eyebrow">CERITA JLY</p><h2>Satu meja, <em>dua sendok.</em></h2><p>Dari Pontianak, JLy hadir untuk menemani momen sederhana dan istimewa. Dari me time sampai kumpul keluarga, selalu ada waktu untuk berbagi rasa manis.</p><Link href="/about" className="text-link">Kenali JLy lebih dekat</Link></div></section>
   <Offers/>
