@@ -21,3 +21,21 @@ export const brandContent = {
     { label: 'GrabFood', url: 'https://r.grab.com/g/6-20260121_094749_3f720a39e945441191c6d1aae7f46922_MEXMPS-6-C2BBGRAHC3K1HE' }
   ]
 };
+
+export const mapsUrl = 'https://www.google.com/maps/search/jly+dessert/@-0.046872,109.3683849,12.09z?entry=ttu';
+export const instagramUrl = 'https://www.instagram.com/jlydessert/';
+export const menuUrl = 'https://drive.google.com/file/d/16274GyFzW1fMMdzhReYDDdil9QrrWwTv/view?usp=drivesdk';
+export const whatsappUrl = 'https://api.whatsapp.com/send/?phone=6281151002122';
+brandContent.orderLinks.push({label:'ShopeeFood',url:'https://shopee.co.id/universal-link/now-food/shop/20149905?deep_and_deferred=1&shareChannel=copy_info'});
+
+// Product photography supplied in the JLy brand materials. No unverified prices or sales rankings.
+export const featuredMenu = [
+ {name:'Dessert Mangga',category:'Dessert',photo:'mango.webp',description:'Mangga segar dan sajian dessert lembut.'},
+ {name:'Dessert Matcha',category:'Dessert',photo:'matcha.webp',description:'Matcha dengan aneka topping.'},
+ {name:'Salad Bowl',category:'Salad',photo:'salad.webp',description:'Pilihan buah untuk jeda yang menyegarkan.',reviewMention:true},
+ {name:'Spicy Tuna Mentai',category:'Savory',photo:'mentai.webp',description:'Pilihan gurih untuk teman makan.'}
+];
+export const customerStories = [
+ {name:'Angelina L.',location:'JLy Diponegoro',text:'Pelanggan ini bercerita bahwa ia kembali membeli dessert JLy karena rasanya membuat hati senang.',url:'https://restaurantguru.com/Jly-dessert-Pontianak-8'},
+ {name:'Devi R.',location:'JLy Putri Dara Nante',text:'Ia menyukai suasana santai dan salad bowl JLy, serta menyempatkan mampir setiap kembali ke Pontianak.',url:'https://restaurantguru.com/Jly-dessert-Pontianak-2'}
+];
